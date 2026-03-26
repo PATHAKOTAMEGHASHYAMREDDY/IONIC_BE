@@ -29,7 +29,9 @@ async function startServer() {
       // Allow requests with no origin (mobile apps, Postman, Capacitor)
       if (!origin) return callback(null, true);
       if (allowedOrigins.includes(origin)) return callback(null, true);
-      return callback(new Error(`CORS: origin ${origin} not allowed`));
+      // Temporarily allow all origins for testing
+      return callback(null, true);
+      // return callback(new Error(`CORS: origin ${origin} not allowed`));
     },
     credentials: true
   }));
